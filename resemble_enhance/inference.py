@@ -98,12 +98,13 @@ def merge_chunks(chunks, chunk_length, hop_length, sr=44100, length=None):
             start -= offset
             end -= offset
 
-        if i == 0:
-            chunk = chunk * fadeout
-        elif i == len(chunks) - 1:
-            chunk = chunk * fadein
-        else:
-            chunk = chunk * fadein * fadeout
+        if len(chunks) > 1:
+            if i == 0:
+                chunk = chunk * fadeout
+            elif i == len(chunks) - 1:
+                chunk = chunk * fadein
+            else:
+                chunk = chunk * fadein * fadeout
 
         signal[start:end] += chunk[: len(signal[start:end])]
 
